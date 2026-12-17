@@ -9,6 +9,13 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="ViralGram | Telegram Viral Video Group">
   <meta property="og:description" content="Trending viral videos, funny clips, memes and reels.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&h=630&q=85">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ViralGram | Telegram Viral Video Group">
+  <meta name="twitter:description" content="Trending viral videos, funny clips, memes and reels.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&h=630&q=85">
   <style>
     :root {
       --navy: #071326;
@@ -278,6 +285,62 @@
       text-align: center;
       text-transform: uppercase;
     }
+    .preview-strip {
+      position: relative;
+      z-index: 3;
+      max-width: 1070px;
+      margin: 0 auto 16px;
+      padding: 0 25px;
+    }
+    .preview-strip h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .preview-card {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 13px;
+      background: #15253a;
+      box-shadow: 0 10px 22px rgba(0,0,0,.16);
+    }
+    .preview-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .preview-card:hover img { transform: scale(1.07); }
+    .preview-card::after { position: absolute; inset: 52% 0 0; background: linear-gradient(transparent, rgba(3,10,22,.9)); content: ""; }
+    .preview-label {
+      position: absolute;
+      z-index: 2;
+      right: 9px;
+      bottom: 8px;
+      left: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .preview-label span {
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: #ef406b;
+      font-size: 8px;
+    }
     .stats {
       position: relative;
       z-index: 3;
@@ -333,6 +396,7 @@
       .phone-stage { min-height: 500px; }
       .chat-card { height: 102px; }
       .trend-card { right: -5px; }
+      .preview-grid { grid-template-columns: repeat(2, 1fr); }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .stat { margin: 6px; }
     }
@@ -363,6 +427,9 @@
       .reaction-heart { right: calc(50% - 173px); top: 75px; }
       .reaction-fire { left: calc(50% - 185px); bottom: 73px; }
       .trend-card { right: calc(50% - 187px); top: 20px; max-width: 115px; font-size: 12px; }
+      .preview-strip { padding: 0 12px; }
+      .preview-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+      .preview-card { border-radius: 10px; }
       .stats { grid-template-columns: 1fr 1fr; padding: 0 12px; margin-bottom: 22px; }
       .stat { min-height: 70px; margin: 4px; justify-content: flex-start; padding: 8px 10px; }
       .stat-icon { width: 34px; height: 34px; flex-basis: 34px; }
@@ -455,6 +522,28 @@
           </div>
           <a class="reaction reaction-heart" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Join the Telegram group">♥</a>
           <a class="join-strip" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Join the group <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="preview-strip" aria-labelledby="preview-title">
+        <h2 id="preview-title">Trending thumbnails</h2>
+        <div class="preview-grid">
+          <a class="preview-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Watch the trending social clip">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=640&q=80" alt="Trending social clip thumbnail" loading="lazy">
+            <span class="preview-label">Funny moment <span>1.2M</span></span>
+          </a>
+          <a class="preview-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Watch a viral fashion clip">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=640&q=80" alt="Viral fashion clip thumbnail" loading="lazy">
+            <span class="preview-label">Viral clip <span>2.4M</span></span>
+          </a>
+          <a class="preview-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Watch a trending reel">
+            <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=640&q=80" alt="Trending reel thumbnail" loading="lazy">
+            <span class="preview-label">Trending reel <span>3.7M</span></span>
+          </a>
+          <a class="preview-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Watch a must-see short video">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=640&q=80" alt="Must-see short video thumbnail" loading="lazy">
+            <span class="preview-label">Must-see <span>4.8M</span></span>
+          </a>
         </div>
       </section>
 
