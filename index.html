@@ -3,568 +3,173 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08152f">
-  <title>ViralGram | Telegram Viral Video Group</title>
-  <meta name="description" content="Discover trending viral videos, funny clips, memes and reels in the Telegram community.">
+  <meta name="theme-color" content="#090d18">
+  <title>Play Movie | Watch Trending Movies</title>
+  <meta name="description" content="Explore a curated movie-style gallery and play trending previews.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ViralGram | Telegram Viral Video Group">
-  <meta property="og:description" content="Trending viral videos, funny clips, memes and reels.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&h=630&q=85">
+  <meta property="og:title" content="Play Movie | Watch Trending Movies">
+  <meta property="og:description" content="Explore movie previews, action picks and popular releases.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&h=630&q=85">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ViralGram | Telegram Viral Video Group">
-  <meta name="twitter:description" content="Trending viral videos, funny clips, memes and reels.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&h=630&q=85">
+  <meta name="twitter:title" content="Play Movie | Watch Trending Movies">
+  <meta name="twitter:description" content="Explore movie previews, action picks and popular releases.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&h=630&q=85">
   <style>
-    :root {
-      --navy: #071326;
-      --navy-2: #0a1d3a;
-      --cyan: #29a7df;
-      --cyan-2: #69d8ff;
-      --yellow: #ffd400;
-      --pink: #ff3c78;
-      --white: #fff;
+    :root { --ink:#f8fafc; --muted:#9aa5b7; --orange:#ff8a18; --panel:#111827; --line:#253047; }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-width:320px;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#090d18}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid #ffad55;outline-offset:4px}
+    .topbar{position:sticky;z-index:20;top:0;height:72px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(9,13,24,.92);backdrop-filter:blur(16px)}
+    .nav{display:flex;align-items:center;max-width:1180px;height:100%;margin:auto;padding:0 24px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:950;letter-spacing:-.6px}
+    .brand-mark{display:grid;width:38px;height:38px;place-items:center;border:1px solid #394158;border-radius:11px;background:linear-gradient(135deg,#ffb12a,#d95312);box-shadow:0 8px 22px rgba(255,132,24,.18)}
+    .brand-mark span{display:grid;width:19px;height:19px;place-items:center;border-radius:50%;background:#fff;color:#e36d12;font-size:9px}
+    .menu{display:flex;gap:24px;margin-left:52px;color:#b4bdcc;font-size:13px;font-weight:750}
+    .menu a:hover{color:#fff}
+    .search{margin-left:auto;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #293249;border-radius:999px;color:#9aa5b7;font-size:12px}
+    .join{margin-left:10px;padding:10px 15px;border-radius:999px;background:var(--orange);font-size:12px;font-weight:900}
+    .hero{max-width:1180px;margin:auto;padding:28px 24px 22px}
+    .feature{position:relative;min-height:430px;overflow:hidden;border:1px solid #273149;border-radius:24px;background:#111827;box-shadow:0 28px 80px rgba(0,0,0,.32)}
+    .feature>a{position:absolute;inset:0}
+    .feature img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block;filter:brightness(.68) saturate(.9)}
+    .feature::after{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,10,18,.96) 0,rgba(7,10,18,.66) 42%,transparent 75%),linear-gradient(0deg,rgba(7,10,18,.8),transparent 50%);content:"";pointer-events:none}
+    .feature-copy{position:absolute;z-index:2;left:44px;bottom:38px;width:min(520px,70%)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;color:#ffc17a;font-size:11px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
+    .eyebrow span{display:block;width:7px;height:7px;border-radius:50%;background:#ff7a18;box-shadow:0 0 0 5px rgba(255,122,24,.12)}
+    h1{margin:0 0 10px;font-size:clamp(42px,6vw,72px);line-height:.94;letter-spacing:-4px}
+    .feature-copy p{max-width:460px;margin:0 0 20px;color:#c3cad7;font-size:14px;line-height:1.65}
+    .actions{display:flex;gap:10px}
+    .button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:9px;padding:0 18px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(17,24,39,.88);font-size:13px;font-weight:900}
+    .button.primary{border-color:#ff9b38;background:linear-gradient(135deg,#ffa033,#e76812);color:#fff}
+    .rating{display:flex;gap:13px;align-items:center;margin-top:15px;color:#aab3c2;font-size:11px}
+    .rating b{color:#ffc75c}
+    .section{max-width:1180px;margin:auto;padding:25px 24px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}
+    .section-head h2{margin:0;font-size:22px;letter-spacing:-.7px}
+    .section-head a{color:#ff9e46;font-size:12px;font-weight:850}
+    .movie-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+    .movie{position:relative;display:block;overflow:hidden;border:1px solid #252f43;border-radius:13px;background:#131929;aspect-ratio:.72;box-shadow:0 12px 28px rgba(0,0,0,.2);transition:transform .25s,border-color .25s}
+    .movie:hover{transform:translateY(-5px);border-color:#ff983c}
+    .movie img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}
+    .movie:hover img{transform:scale(1.05)}
+    .movie::after{position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(4,7,14,.94));content:"";pointer-events:none}
+    .play{position:absolute;z-index:3;top:50%;left:50%;display:grid;width:48px;height:48px;place-items:center;transform:translate(-50%,-50%) scale(.86);border:2px solid rgba(255,255,255,.82);border-radius:50%;background:rgba(5,8,16,.42);backdrop-filter:blur(5px);opacity:0;transition:.25s}
+    .movie:hover .play{transform:translate(-50%,-50%) scale(1);opacity:1}
+    .movie-info{position:absolute;z-index:4;right:10px;bottom:9px;left:10px}
+    .movie-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+    .movie-meta{display:flex;justify-content:space-between;margin-top:5px;color:#bac2d1;font-size:9px}
+    .quality{position:absolute;z-index:5;top:8px;left:8px;padding:4px 7px;border-radius:5px;background:#ff7c19;font-size:8px;font-weight:950}
+    .categories{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+    .category{padding:9px 13px;border:1px solid #29344a;border-radius:999px;background:#111827;color:#bcc5d3;font-size:11px;font-weight:800}
+    .category:hover{border-color:#ff9638;color:#fff}
+    .bottom-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:1132px;margin:38px auto;padding:24px;border:1px solid #29344a;border-radius:18px;background:linear-gradient(135deg,#151d2d,#101520)}
+    .bottom-cta h2{margin:0 0 5px;font-size:21px}
+    .bottom-cta p{margin:0;color:var(--muted);font-size:12px}
+    footer{padding:22px;border-top:1px solid #1d2535;color:#7f8999;text-align:center;font-size:11px}
+    footer a{color:#d5dbea}
+    .mobile-cta{display:none}
+    @media(max-width:900px){.menu{display:none}.movie-grid{grid-template-columns:repeat(4,1fr)}.feature{min-height:400px}.bottom-cta{margin-right:24px;margin-left:24px}}
+    @media(max-width:620px){
+      .topbar{height:62px}.nav{padding:0 15px}.brand{font-size:17px}.brand-mark{width:34px;height:34px}.search{display:none}.join{margin-left:auto;padding:9px 11px;font-size:10px}
+      .hero{padding:14px 12px 10px}.feature{min-height:440px;border-radius:16px}.feature img{object-position:center}.feature::after{background:linear-gradient(0deg,rgba(7,10,18,.98) 0,rgba(7,10,18,.36) 70%,rgba(7,10,18,.12))}
+      .feature-copy{right:18px;bottom:20px;left:18px;width:auto}h1{font-size:47px;letter-spacing:-3px}.feature-copy p{font-size:12px}.actions{flex-wrap:wrap}.button{min-height:44px;font-size:11px}
+      .section{padding:20px 12px 0}.section-head h2{font-size:18px}.movie-grid{grid-template-columns:repeat(2,1fr);gap:9px}.movie{border-radius:10px}.movie-info strong{font-size:11px}.categories{gap:7px}.category{padding:8px 10px;font-size:10px}
+      .bottom-cta{align-items:flex-start;flex-direction:column;margin:28px 12px;padding:20px}.bottom-cta .button{width:100%}footer{padding-bottom:76px}
+      .mobile-cta{position:fixed;z-index:30;right:12px;bottom:12px;left:12px;display:flex;min-height:49px;align-items:center;justify-content:center;border:1px solid #ffc083;border-radius:10px;background:linear-gradient(135deg,#ff9d35,#df6812);box-shadow:0 10px 30px rgba(0,0,0,.42);font-size:12px;font-weight:950}
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      color: var(--white);
-      background:
-        radial-gradient(circle at 82% 38%, rgba(41,167,223,.18), transparent 24rem),
-        linear-gradient(135deg, #071426 0%, #0c2345 58%, #08182f 100%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
-    .page {
-      position: relative;
-      min-height: 100vh;
-      overflow: hidden;
-    }
-    .page::before {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(88,170,221,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(88,170,221,.035) 1px, transparent 1px);
-      background-size: 42px 42px;
-      content: "";
-      mask-image: linear-gradient(to bottom, black, transparent 72%);
-      pointer-events: none;
-    }
-    .topbar {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 1180px;
-      height: 82px;
-      margin: auto;
-      padding: 0 30px;
-    }
-    .brand { display: flex; align-items: center; gap: 13px; font-weight: 900; }
-    .brand-icon {
-      display: grid;
-      width: 43px;
-      height: 43px;
-      place-items: center;
-      border: 2px solid rgba(255,255,255,.15);
-      border-radius: 50%;
-      background: linear-gradient(145deg, #71cfff, #2585bd);
-      box-shadow: 0 8px 24px rgba(41,167,223,.25);
-      transform: rotate(-12deg);
-    }
-    .brand-icon svg { width: 24px; fill: #fff; }
-    .brand-name { display: block; font-size: 22px; line-height: 1; }
-    .brand-tag { display: block; margin-top: 5px; color: #9eb0c9; font-size: 11px; font-weight: 700; letter-spacing: .2px; }
-    .top-actions { display: flex; align-items: center; gap: 10px; }
-    .top-link {
-      padding: 11px 15px;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 999px;
-      background: rgba(255,255,255,.055);
-      color: #dfeaff;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .top-link.primary { border-color: #58cfff; background: #198ec6; color: #fff; }
-    .hero {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1.04fr .96fr;
-      align-items: center;
-      max-width: 1180px;
-      min-height: 610px;
-      margin: auto;
-      padding: 24px 38px 54px;
-    }
-    .hero-copy { position: relative; z-index: 3; }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 19px;
-      padding: 9px 13px;
-      border: 1px solid rgba(255,255,255,.17);
-      border-radius: 999px;
-      background: rgba(255,255,255,.07);
-      color: #d8e8f8;
-      font-size: 11px;
-      font-weight: 850;
-      letter-spacing: .7px;
-      text-transform: uppercase;
-    }
-    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff4f79; box-shadow: 0 0 0 5px rgba(255,79,121,.12); }
-    h1 {
-      max-width: 640px;
-      margin: 0;
-      font-size: clamp(58px, 7.2vw, 94px);
-      line-height: .86;
-      letter-spacing: -6px;
-      text-transform: uppercase;
-      text-shadow: 0 9px 35px rgba(0,0,0,.24);
-    }
-    h1 .telegram { display: block; color: var(--cyan-2); }
-    h1 .viral { display: block; margin: 10px 0 6px; color: var(--yellow); }
-    h1 .small { display: inline-block; margin-left: 8px; color: var(--white); font-size: .48em; line-height: 1; letter-spacing: -2px; vertical-align: middle; }
-    .headline-tag {
-      display: inline-block;
-      margin: 15px 0 18px;
-      padding: 7px 14px 8px;
-      transform: rotate(-2deg);
-      background: var(--pink);
-      color: #fff;
-      font-size: clamp(17px, 2.2vw, 25px);
-      font-weight: 950;
-      letter-spacing: .4px;
-      text-transform: uppercase;
-    }
-    .hero-copy p { max-width: 525px; margin: 0; color: #b8cae2; font-size: 16px; line-height: 1.7; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-    .button {
-      display: inline-flex;
-      min-height: 54px;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 0 21px;
-      border: 2px solid transparent;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .button:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0,0,0,.24); }
-    .button-primary { background: linear-gradient(135deg, #73d8ff, #258bc7); box-shadow: 0 10px 28px rgba(41,167,223,.28); }
-    .button-secondary { border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.07); color: #dceafa; }
-    .free-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 19px;
-      color: #f4f8ff;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .free-badge span { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: #20b86b; font-size: 13px; }
-    .phone-stage { position: relative; min-height: 530px; }
-    .phone-stage::before {
-      position: absolute;
-      right: 5%;
-      bottom: 2%;
-      width: 410px;
-      height: 410px;
-      border: 1px solid rgba(91,192,244,.13);
-      border-radius: 50%;
-      box-shadow: 0 0 0 55px rgba(91,192,244,.025), 0 0 0 110px rgba(91,192,244,.018);
-      content: "";
-    }
-    .phone {
-      position: absolute;
-      z-index: 3;
-      right: 7%;
-      bottom: 20px;
-      width: 315px;
-      height: 520px;
-      padding: 10px;
-      transform: rotate(4deg);
-      border: 3px solid #b9d1e8;
-      border-radius: 43px;
-      background: #020711;
-      box-shadow: 0 32px 70px rgba(0,0,0,.48), inset 0 0 0 3px #1a2a3c;
-      transition: transform .3s ease;
-    }
-    .phone:hover { transform: rotate(1deg) translateY(-5px); }
-    .phone-screen {
-      height: 100%;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.11);
-      border-radius: 32px;
-      background: #0b1f36;
-    }
-    .phone-status { display: flex; justify-content: space-between; padding: 9px 15px 7px; color: #bad0e6; font-size: 8px; }
-    .chat-header { display: flex; align-items: center; gap: 9px; height: 62px; padding: 8px 12px; background: #163858; }
-    .chat-avatar { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border: 2px solid #69d8ff; border-radius: 50%; background: #0c5b95; font-size: 20px; }
-    .chat-title { min-width: 0; }
-    .chat-title strong { display: block; font-size: 13px; }
-    .chat-title span { color: #bcd2e7; font-size: 9px; }
-    .chat-feed { padding: 8px; }
-    .chat-card {
-      position: relative;
-      display: block;
-      height: 115px;
-      margin-bottom: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 10px;
-      background: #172940;
-    }
-    .chat-card img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .35s ease; }
-    .chat-card:hover img { transform: scale(1.06); }
-    .chat-card::after { position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(3,10,22,.88)); content: ""; }
-    .play { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; }
-    .play-bubble { display: grid; width: 48px; height: 48px; place-items: center; border: 2px solid rgba(255,255,255,.85); border-radius: 50%; background: rgba(255,255,255,.18); backdrop-filter: blur(5px); font-size: 19px; }
-    .views { position: absolute; z-index: 3; right: 7px; bottom: 7px; padding: 5px 7px; border-radius: 999px; background: #ef406b; font-size: 8px; font-weight: 900; }
-    .join-strip {
-      position: absolute;
-      z-index: 5;
-      right: 3%;
-      bottom: 4px;
-      left: 3%;
-      min-height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1px solid rgba(255,255,255,.45);
-      border-radius: 9px;
-      background: #1d98d2;
-      box-shadow: 0 8px 20px rgba(0,0,0,.32);
-      font-size: 13px;
-      font-weight: 950;
-      text-transform: uppercase;
-    }
-    .reaction {
-      position: absolute;
-      z-index: 6;
-      display: grid;
-      width: 69px;
-      height: 69px;
-      place-items: center;
-      border: 3px solid rgba(255,255,255,.9);
-      border-radius: 50%;
-      background: linear-gradient(145deg, #69d9ff, #1d76c1);
-      box-shadow: 0 12px 28px rgba(0,0,0,.33);
-      font-size: 37px;
-      transform: rotate(-8deg);
-    }
-    .reaction-heart { right: 1%; top: 76px; }
-    .reaction-fire { left: 0; bottom: 85px; border: 0; background: transparent; font-size: 56px; box-shadow: none; }
-    .trend-card {
-      position: absolute;
-      z-index: 7;
-      right: -15px;
-      top: 30px;
-      max-width: 145px;
-      padding: 11px 14px;
-      transform: rotate(5deg);
-      border: 3px solid #fff;
-      border-radius: 14px;
-      background: #ffd400;
-      box-shadow: 0 12px 25px rgba(0,0,0,.25);
-      color: #071326;
-      font-size: 15px;
-      font-weight: 950;
-      line-height: 1.05;
-      text-align: center;
-      text-transform: uppercase;
-    }
-    .preview-strip {
-      position: relative;
-      z-index: 3;
-      max-width: 1070px;
-      margin: 0 auto 16px;
-      padding: 0 25px;
-    }
-    .preview-strip h2 {
-      margin: 0 0 12px;
-      font-size: 15px;
-      text-transform: uppercase;
-      letter-spacing: .5px;
-    }
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-    .preview-card {
-      position: relative;
-      display: block;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.16);
-      border-radius: 13px;
-      background: #15253a;
-      box-shadow: 0 10px 22px rgba(0,0,0,.16);
-    }
-    .preview-card img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      transition: transform .35s ease;
-    }
-    .preview-card:hover img { transform: scale(1.07); }
-    .preview-card::after { position: absolute; inset: 52% 0 0; background: linear-gradient(transparent, rgba(3,10,22,.9)); content: ""; }
-    .preview-label {
-      position: absolute;
-      z-index: 2;
-      right: 9px;
-      bottom: 8px;
-      left: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 9px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-    .preview-label span {
-      padding: 4px 6px;
-      border-radius: 999px;
-      background: #ef406b;
-      font-size: 8px;
-    }
-    .stats {
-      position: relative;
-      z-index: 3;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      max-width: 1070px;
-      margin: 0 auto 44px;
-      padding: 0 25px;
-    }
-    .stat {
-      display: flex;
-      min-height: 78px;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 0 6px;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 18px;
-      background: rgba(255,255,255,.055);
-      text-align: left;
-      transition: background .2s ease, transform .2s ease;
-    }
-    .stat:hover { transform: translateY(-3px); background: rgba(41,167,223,.12); }
-    .stat-icon { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: rgba(41,167,223,.15); font-size: 18px; }
-    .stat strong { display: block; font-size: 12px; text-transform: uppercase; }
-    .stat span { display: block; margin-top: 2px; color: #77c9ed; font-size: 11px; font-weight: 800; }
-    .bottom-cta {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      max-width: 1020px;
-      margin: 0 auto 38px;
-      padding: 22px 25px;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 18px;
-      background: rgba(255,255,255,.055);
-      backdrop-filter: blur(10px);
-    }
-    .bottom-cta h2 { margin: 0 0 5px; font-size: 21px; }
-    .bottom-cta p { margin: 0; color: #a9bdd6; font-size: 12px; }
-    footer { position: relative; z-index: 3; padding: 20px; border-top: 1px solid rgba(255,255,255,.09); color: #91a4bd; text-align: center; font-size: 11px; }
-    footer a { color: #b6d7ec; text-decoration: underline; text-underline-offset: 3px; }
-    .mobile-cta { display: none; }
-    @media (max-width: 900px) {
-      .topbar { height: 72px; padding: 0 22px; }
-      .top-link:not(.primary) { display: none; }
-      .hero { grid-template-columns: 1fr .78fr; min-height: 580px; padding: 20px 28px 40px; }
-      h1 { font-size: clamp(54px, 9vw, 74px); letter-spacing: -4px; }
-      .phone { right: 1%; width: 270px; height: 475px; }
-      .phone-stage { min-height: 500px; }
-      .chat-card { height: 102px; }
-      .trend-card { right: -5px; }
-      .preview-grid { grid-template-columns: repeat(2, 1fr); }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .stat { margin: 6px; }
-    }
-    @media (max-width: 620px) {
-      .topbar { height: 64px; padding: 0 16px; }
-      .brand-icon { width: 37px; height: 37px; }
-      .brand-name { font-size: 18px; }
-      .brand-tag { font-size: 9px; }
-      .top-link { display: none; }
-      .top-link.primary { display: block; padding: 9px 11px; font-size: 10px; }
-      .hero { grid-template-columns: 1fr; min-height: auto; padding: 30px 20px 22px; text-align: center; }
-      .hero-copy { display: flex; flex-direction: column; align-items: center; }
-      .live-pill { margin-bottom: 15px; }
-      h1 { max-width: 470px; font-size: clamp(50px, 15vw, 72px); line-height: .88; letter-spacing: -4px; }
-      h1 .small { display: block; margin: 9px 0 0; font-size: .42em; letter-spacing: 1px; }
-      .headline-tag { margin: 14px 0; font-size: 16px; }
-      .hero-copy p { max-width: 430px; font-size: 13px; }
-      .hero-actions { justify-content: center; margin-top: 18px; }
-      .button { min-height: 49px; padding: 0 16px; font-size: 12px; }
-      .free-badge { margin-top: 14px; }
-      .phone-stage { width: 100%; min-height: 445px; margin-top: 10px; }
-      .phone-stage::before { right: calc(50% - 175px); width: 350px; height: 350px; }
-      .phone { right: calc(50% - 137px); bottom: 8px; width: 274px; height: 430px; border-radius: 37px; }
-      .phone-screen { border-radius: 27px; }
-      .chat-header { height: 54px; }
-      .chat-avatar { width: 36px; height: 36px; flex-basis: 36px; }
-      .chat-card { height: 93px; }
-      .reaction-heart { right: calc(50% - 173px); top: 75px; }
-      .reaction-fire { left: calc(50% - 185px); bottom: 73px; }
-      .trend-card { right: calc(50% - 187px); top: 20px; max-width: 115px; font-size: 12px; }
-      .preview-strip { padding: 0 12px; }
-      .preview-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
-      .preview-card { border-radius: 10px; }
-      .stats { grid-template-columns: 1fr 1fr; padding: 0 12px; margin-bottom: 22px; }
-      .stat { min-height: 70px; margin: 4px; justify-content: flex-start; padding: 8px 10px; }
-      .stat-icon { width: 34px; height: 34px; flex-basis: 34px; }
-      .stat strong { font-size: 9px; }
-      .stat span { font-size: 9px; }
-      .bottom-cta { align-items: flex-start; flex-direction: column; margin: 0 13px 23px; padding: 19px; }
-      .bottom-cta .button { width: 100%; }
-      footer { padding-bottom: 76px; }
-      .mobile-cta {
-        position: fixed;
-        z-index: 20;
-        right: 12px;
-        bottom: 12px;
-        left: 12px;
-        display: flex;
-        min-height: 50px;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        border: 2px solid rgba(255,255,255,.45);
-        border-radius: 12px;
-        background: linear-gradient(135deg, #65d2f7, #2485c2);
-        box-shadow: 0 9px 30px rgba(0,0,0,.38);
-        color: #fff;
-        font-size: 12px;
-        font-weight: 950;
-        text-transform: uppercase;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
-      <a class="brand" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Join the ViralGram Telegram group">
-        <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 240 240"><path d="M96.2 151.1l-3.7 40.4c5.3 0 7.6-2.3 10.3-5l24.7-23.7 51.2 37.5c9.4 5.2 16 2.5 18.5-8.7l33.6-158.1c3.4-13.5-4.9-18.8-13.8-15.5L18.7 93.8c-13.1 5.1-12.9 12.4-2.2 15.7l50.1 15.6L186.7 54c5.7-3.7 10.9-1.7 6.6 2.1z"/></svg>
-        </span>
-        <span><span class="brand-name">ViralGram</span><span class="brand-tag">Find · Join · Connect</span></span>
-      </a>
-      <nav class="top-actions" aria-label="Primary navigation">
-        <a class="top-link" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Trending</a>
-        <a class="top-link" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Categories</a>
-        <a class="top-link primary" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Join Telegram ↗</a>
-      </nav>
-    </header>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer"><span class="brand-mark" aria-hidden="true"><span>▶</span></span>Play Movie</a>
+      <div class="menu"><a href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Trending</a><a href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Movies</a><a href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Categories</a></div>
+      <a class="search" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Search movies">⌕ &nbsp; Search movies</a>
+      <a class="join" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Watch now</a>
+    </nav>
+  </header>
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <a class="live-pill" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer"><span class="live-dot"></span> Trending now · Don't miss out</a>
-          <h1 id="hero-title"><span class="telegram">Telegram</span><span class="viral">Viral Video</span><span class="small">Group Link</span></h1>
-          <a class="headline-tag" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Watch · Share · Enjoy</a>
-          <p>Enter a fast-moving Telegram community filled with funny clips, viral reels, memes and trending moments.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Join viral group <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Explore trending clips</a>
+  <main>
+    <section class="hero" id="trending">
+      <article class="feature">
+        <a href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Play featured movie"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1600&q=85" alt="Featured cinema movie preview"></a>
+        <div class="feature-copy">
+          <div class="eyebrow"><span></span> Featured movie</div>
+          <h1>The Last Horizon</h1>
+          <p>One journey. One final chance. Explore an action-packed cinematic preview tonight.</p>
+          <div class="actions">
+            <a class="button primary" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">▶ &nbsp; Play movie</a>
+            <a class="button" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">＋ &nbsp; My list</a>
           </div>
-          <a class="free-badge" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✓</span> Free to join · Non-stop entertainment</a>
+          <div class="rating"><b>★ 9.2</b><span>2026</span><span>Action</span><span>2h 18m</span></div>
         </div>
+      </article>
+    </section>
 
-        <div class="phone-stage" aria-label="Trending Telegram video previews">
-          <div class="reaction reaction-fire" aria-hidden="true">🔥</div>
-          <a class="trend-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Viral hooks!</a>
-          <div class="phone">
-            <div class="phone-screen">
-              <div class="phone-status"><span>9:41</span><span aria-hidden="true">● ● ●  5G ▰</span></div>
-              <div class="chat-header">
-                <span class="chat-avatar" aria-hidden="true">▶</span>
-                <span class="chat-title"><strong>Viral Videos</strong><span>128.6K subscribers</span></span>
-              </div>
-              <div class="chat-feed">
-                <a class="chat-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Watch a viral clip">
-                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=640&q=80" alt="Trending social clip preview" loading="lazy">
-                  <span class="play"><span class="play-bubble" aria-hidden="true">▶</span></span><span class="views">1.2M views</span>
-                </a>
-                <a class="chat-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Watch a funny clip">
-                  <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=640&q=80" alt="Funny clip preview" loading="lazy">
-                  <span class="play"><span class="play-bubble" aria-hidden="true">▶</span></span><span class="views">2.4M views</span>
-                </a>
-                <a class="chat-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Watch a trending reel">
-                  <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=640&q=80" alt="Trending reel preview" loading="lazy">
-                  <span class="play"><span class="play-bubble" aria-hidden="true">▶</span></span><span class="views">3.7M views</span>
-                </a>
-              </div>
-            </div>
-          </div>
-          <a class="reaction reaction-heart" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Join the Telegram group">♥</a>
-          <a class="join-strip" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Join the group <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
+    <section class="section" id="movies">
+      <div class="section-head"><h2>Trending movies</h2><a href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">View all ↗</a></div>
+      <div class="movie-grid" id="movie-grid"></div>
+    </section>
 
-      <section class="preview-strip" aria-labelledby="preview-title">
-        <h2 id="preview-title">Trending thumbnails</h2>
-        <div class="preview-grid">
-          <a class="preview-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Watch the trending social clip">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=640&q=80" alt="Trending social clip thumbnail" loading="lazy">
-            <span class="preview-label">Funny moment <span>1.2M</span></span>
-          </a>
-          <a class="preview-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Watch a viral fashion clip">
-            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=640&q=80" alt="Viral fashion clip thumbnail" loading="lazy">
-            <span class="preview-label">Viral clip <span>2.4M</span></span>
-          </a>
-          <a class="preview-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Watch a trending reel">
-            <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=640&q=80" alt="Trending reel thumbnail" loading="lazy">
-            <span class="preview-label">Trending reel <span>3.7M</span></span>
-          </a>
-          <a class="preview-card" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer" aria-label="Watch a must-see short video">
-            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=640&q=80" alt="Must-see short video thumbnail" loading="lazy">
-            <span class="preview-label">Must-see <span>4.8M</span></span>
-          </a>
-        </div>
-      </section>
+    <section class="section" id="categories">
+      <div class="section-head"><h2>Browse categories</h2></div>
+      <div class="categories">
+        <a class="category" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Action</a>
+        <a class="category" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Drama</a>
+        <a class="category" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Thriller</a>
+        <a class="category" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Adventure</a>
+        <a class="category" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Comedy</a>
+        <a class="category" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Sci-Fi</a>
+        <a class="category" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Romance</a>
+        <a class="category" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Horror</a>
+      </div>
+    </section>
 
-      <section class="stats" aria-label="Community features">
-        <a class="stat" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer"><span class="stat-icon" aria-hidden="true">🎬</span><span><strong>Viral videos</strong><span>Updated daily</span></span></a>
-        <a class="stat" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer"><span class="stat-icon" aria-hidden="true">👥</span><span><strong>Active community</strong><span>Large groups</span></span></a>
-        <a class="stat" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer"><span class="stat-icon" aria-hidden="true">🔗</span><span><strong>Direct links</strong><span>Easy to join</span></span></a>
-        <a class="stat" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer"><span class="stat-icon" aria-hidden="true">🛡</span><span><strong>Fast access</strong><span>One tap</span></span></a>
-      </section>
+    <section class="bottom-cta" aria-label="Play movies now">
+      <div><h2>Tonight's best story is waiting.</h2><p>Choose a movie and continue to the viewing destination.</p></div>
+      <a class="button primary" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Play now &nbsp; ↗</a>
+    </section>
+  </main>
 
-      <section class="bottom-cta" aria-label="Join ViralGram">
-        <div><h2>Don't miss the next viral moment.</h2><p>Open the Telegram group and discover the latest trending clips.</p></div>
-        <a class="button button-primary" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Join now <span aria-hidden="true">↗</span></a>
-      </section>
-    </main>
+  <footer><a href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Visit Play Movie ↗</a><br>Movie artwork is illustrative. Follow community and viewing guidelines.</footer>
+  <a class="mobile-cta" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">▶ &nbsp; Play movie now</a>
 
-    <footer>
-      <a href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Visit ViralGram Telegram Community ↗</a>
-      <br>Preview content is for illustration. Follow community and platform guidelines.
-    </footer>
-    <a class="mobile-cta" href="https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a" target="_blank" rel="noopener noreferrer">Join the viral group <span aria-hidden="true">↗</span></a>
-  </div>
+  <script>
+    const target = "https://auctionr.org/4/fd49a439873e91b2ec4e2e712b98190a";
+    const movies = [
+      ["Beyond the Line","2026","Action","photo-1500530855697-b586d89ba3ee"],
+      ["Neon Velocity","2025","Sci-Fi","photo-1519608487953-e999c86e7455"],
+      ["The Wild North","2026","Adventure","photo-1500534314209-a25ddb2bd429"],
+      ["Dark Crossing","2025","Thriller","photo-1500534623283-312aade485b7"],
+      ["Final Orbit","2026","Sci-Fi","photo-1446776811953-b23d57bd21aa"],
+      ["Silent Island","2025","Drama","photo-1507525428034-b723cf961d3e"],
+      ["Red Mission","2026","Action","photo-1519608487953-e999c86e7455"],
+      ["Midnight Sun","2025","Romance","photo-1500534314209-a25ddb2bd429"],
+      ["Code Seven","2026","Thriller","photo-1518770660439-4636190af475"],
+      ["The Forgotten","2025","Mystery","photo-1500530855697-b586d89ba3ee"],
+      ["Fast Current","2026","Adventure","photo-1497250681960-ef046c08a56e"],
+      ["Highway Zero","2025","Action","photo-1500534623283-312aade485b7"],
+      ["Solar Dawn","2026","Sci-Fi","photo-1446776811953-b23d57bd21aa"],
+      ["Black Tide","2025","Drama","photo-1507525428034-b723cf961d3e"],
+      ["Edge of Fear","2026","Horror","photo-1518709268805-4e9042af9f23"],
+      ["City of Glass","2025","Thriller","photo-1486406146926-c627a92ad1ab"],
+      ["Golden Trail","2026","Adventure","photo-1464822759023-fed622ff2c3b"],
+      ["One Night","2025","Comedy","photo-1492684223066-81342ee5ff30"],
+      ["Into the Blue","2026","Drama","photo-1500534314209-a25ddb2bd429"],
+      ["Escape Route","2025","Action","photo-1500534623283-312aade485b7"]
+    ];
+    document.getElementById("movie-grid").innerHTML = movies.map((m,i)=>`
+      <a class="movie" href="${target}" target="_blank" rel="noopener noreferrer" aria-label="Play ${m[0]}">
+        <span class="quality">${i%3===0?"4K":i%3===1?"HD":"NEW"}</span>
+        <img src="https://images.unsplash.com/${m[3]}?auto=format&fit=crop&w=600&q=82" alt="${m[0]} movie preview" loading="lazy">
+        <span class="play" aria-hidden="true">▶</span>
+        <span class="movie-info"><strong>${m[0]}</strong><span class="movie-meta"><span>${m[1]}</span><span>${m[2]}</span></span></span>
+      </a>`).join("");
+  </script>
 </body>
 </html>
